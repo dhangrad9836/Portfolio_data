@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Your Name</title>
+<meta name="description" content="Data engineering portfolio projects: DICOM pipelines, dbt analytics layers, streaming ingestion and imaging quality dashboards.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f14'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%233ddbb0' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%233ddbb0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Your&nbsp;Name</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="is-active" aria-current="page">Projects</a>
+      <a href="assets/resume.pdf" download>Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1>Projects</h1>
+      <p class="page-lede">
+        Four builds that start from a question a radiology department actually asks, then answer it
+        with a pipeline. Each one is small enough to read end to end and documented enough to run.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+
+      <article class="project" id="dicom-pipeline">
+        <div class="project-head">
+          <p class="project-num">01</p>
+          <div>
+            <h2>Imaging Study Pipeline</h2>
+            <p class="project-sub">DICOM export → modelled warehouse</p>
+          </div>
+          <a class="btn btn--small" href="https://github.com/yourusername/dicom-pipeline" target="_blank" rel="noopener">Repository</a>
+        </div>
+        <div class="project-body">
+          <div class="prose">
+            <h3>The problem</h3>
+            <p>
+              A PACS archive holds years of studies, but the useful metadata — protocol, sequence
+              count, acquisition time, referring department — is buried in thousands of files with no
+              queryable index. Asking "how long does a routine knee MRI take?" meant someone scrolling
+              through a worklist by hand.
+            </p>
+            <h3>The approach</h3>
+            <ul class="bullets">
+              <li>Extracted a controlled subset of DICOM tags per series with <code>pydicom</code>, keeping the loader streaming so a multi-GB export never loads into memory at once.</li>
+              <li>Landing layer as Parquet partitioned by study date, then staged and modelled into star-schema tables in PostgreSQL.</li>
+              <li>Airflow DAG with task-level retries, a watermark table so reruns only pick up new studies, and an idempotent merge keyed on <code>StudyInstanceUID</code>.</li>
+              <li>Data quality gates: schema assertions, non-zero row counts, and a sanity check that dose values sit inside a plausible clinical range before publish.</li>
+            </ul>
+            <h3>What it proved</h3>
+            <p>
+              A month of studies ingests and re-runs cleanly without duplicating a single row, and the
+              modelled table answers throughput questions in seconds instead of hours of manual review.
+            </p>
+          </div>
+          <aside class="project-meta">
+            <p class="meta-label">Stack</p>
+            <ul class="tags">
+              <li>Python</li><li>pydicom</li><li>Airflow</li><li>PostgreSQL</li><li>Parquet</li><li>Docker</li>
+            </ul>
+            <p class="meta-label">Focus</p>
+            <ul class="meta-list">
+              <li>Batch ETL</li>
+              <li>Dimensional modelling</li>
+              <li>Idempotent reloads</li>
+            </ul>
+          </aside>
+        </div>
+      </article>
+
+      <article class="project" id="quality-dashboard">
+        <div class="project-head">
+          <p class="project-num">02</p>
+          <div>
+            <h2>Protocol Quality Dashboard</h2>
+            <p class="project-sub">dbt models → clinical-facing analytics</p>
+          </div>
+          <a class="btn btn--small" href="https://github.com/yourusername/protocol-quality-dashboard" target="_blank" rel="noopener">Repository</a>
+        </div>
+        <div class="project-body">
+          <div class="prose">
+            <h3>The problem</h3>
+            <p>
+              Protocols evolve, get copied, and drift. Nobody notices a sequence being repeated until a
+              patient has been on the table twenty minutes longer than needed. The department wanted a
+              weekly view of which protocols were getting heavier over time.
+            </p>
+            <h3>The approach</h3>
+            <ul class="bullets">
+              <li>Modelled raw study and series tables into staging, intermediate and mart layers with dbt, so every metric is defined once and documented.</li>
+              <li>Built the "exam weight" metric as count of series per protocol, normalised against body region so large and small protocols are comparable.</li>
+              <li>Added dbt tests for uniqueness on study keys, accepted values on body region, and freshness on the source table.</li>
+              <li>Published a Streamlit dashboard with protocol-level trend lines and a flag for protocols above a rolling median, aimed at a lead who has five minutes, not an analyst.</li>
+            </ul>
+            <h3>What it proved</h3>
+            <p>
+              The metric definitions live in version control and every claim on the dashboard traces to
+              a documented model — the difference between an interesting chart and something a
+              department will act on.
+            </p>
+          </div>
+          <aside class="project-meta">
+            <p class="meta-label">Stack</p>
+            <ul class="tags">
+              <li>dbt</li><li>SQL</li><li>PostgreSQL</li><li>Streamlit</li><li>Python</li>
+            </ul>
+            <p class="meta-label">Focus</p>
+            <ul class="meta-list">
+              <li>Analytics engineering</li>
+              <li>Metric definition</li>
+              <li>Data tests</li>
+            </ul>
+          </aside>
+        </div>
+      </article>
+
+      <article class="project" id="events-stream">
+        <div class="project-head">
+          <p class="project-num">03</p>
+          <div>
+            <h2>Clinical Events Stream</h2>
+            <p class="project-sub">HL7-style ADT messages → streaming table</p>
+          </div>
+          <a class="btn btn--small" href="https://github.com/yourusername/clinical-events-stream" target="_blank" rel="noopener">Repository</a>
+        </div>
+        <div class="project-body">
+          <div class="prose">
+            <h3>The problem</h3>
+            <p>
+              Admission, discharge and transfer events arrive continuously, out of order and sometimes
+              late. A nightly batch load meant a bed-occupancy view that was always a day behind, and
+              duplicate events silently inflated counts.
+            </p>
+            <h3>The approach</h3>
+            <ul class="bullets">
+              <li>Produced synthetic ADT events to a Kafka topic with deliberate duplicates and out-of-order arrivals, so the hard cases are tested rather than hoped for.</li>
+              <li>Structured Streaming consumer writing to Delta Lake with deduplication on event ID and <code>MERGE</code> on patient visit key.</li>
+              <li>Watermarking for late events, plus a quarantine table for messages that fail schema validation so nothing is dropped silently.</li>
+              <li>Checkpointed offsets and a replay script that rebuilds the table from the beginning of the topic.</li>
+            </ul>
+            <h3>What it proved</h3>
+            <p>
+              Replaying the entire topic produces byte-identical results — the property that makes a
+              pipeline safe to change when the source system is someone else's.
+            </p>
+          </div>
+          <aside class="project-meta">
+            <p class="meta-label">Stack</p>
+            <ul class="tags">
+              <li>Kafka</li><li>Spark</li><li>Delta Lake</li><li>Python</li><li>Docker</li>
+            </ul>
+            <p class="meta-label">Focus</p>
+            <ul class="meta-list">
+              <li>Streaming ingestion</li>
+              <li>Idempotency</li>
+              <li>Late-arriving data</li>
+            </ul>
+          </aside>
+        </div>
+      </article>
+
+      <article class="project" id="lakehouse">
+        <div class="project-head">
+          <p class="project-num">04</p>
+          <div>
+            <h2>Small Imaging Lakehouse</h2>
+            <p class="project-sub">Parquet lake + table format, queried with SQL</p>
+          </div>
+          <a class="btn btn--small" href="https://github.com/yourusername/imaging-lakehouse" target="_blank" rel="noopener">Repository</a>
+        </div>
+        <div class="project-body">
+          <div class="prose">
+            <h3>The problem</h3>
+            <p>
+              Healthcare data projects start cheap and grow. A folder of CSVs and Parquet on a laptop
+              works until two people need to query it, history matters, and a bad write has to be undone.
+            </p>
+            <h3>The approach</h3>
+            <ul class="bullets">
+              <li>Landing zone of immutable raw files, one folder per ingestion date, with a manifest tracking source and row counts.</li>
+              <li>Table format over the files to get schema evolution, time travel, and safe concurrent reads.</li>
+              <li>Partitioning and file-sizing tuned by querying the access pattern first — filtered by study date and body region in almost every query.</li>
+              <li>Documented runbook covering backfill, schema change, and recovery from a partially written batch.</li>
+            </ul>
+            <h3>What it proved</h3>
+            <p>
+              Practising the operational side — backfills, schema changes, recovery — is what separates a
+              demo pipeline from one someone else can inherit.
+            </p>
+          </div>
+          <aside class="project-meta">
+            <p class="meta-label">Stack</p>
+            <ul class="tags">
+              <li>Parquet</li><li>Delta Lake</li><li>Spark</li><li>SQL</li><li>Python</li>
+            </ul>
+            <p class="meta-label">Focus</p>
+            <ul class="meta-list">
+              <li>Lakehouse layout</li>
+              <li>Schema evolution</li>
+              <li>Operations runbook</li>
+            </ul>
+          </aside>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="wrap cta">
+      <div>
+        <h2>Want the details behind any of these?</h2>
+        <p>Happy to walk through the schemas, tests and trade-offs — that's the interesting part.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--primary" href="contact.html">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Your Name. Built with plain HTML, CSS and JavaScript.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="assets/resume.pdf" download>Résumé</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 4093 >>
+stream
+BT /F2 22.00 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 756.00 Tm (YOUR NAME) Tj ET
+BT /F1 11.00 Tf 0.130 0.420 0.380 rg 1 0 0 1 60 720.76 Tm (MRI Technologist  |  Aspiring Data Engineer) Tj ET
+BT /F1 8.50 Tf 0.380 0.420 0.460 rg 1 0 0 1 60 699.14 Tm (you@example.com  ∑  \(555\) 555-5555  ∑  linkedin.com/in/your-handle  ∑  github.com/yourusername) Tj ET
+BT /F2 9.50 Tf 0.130 0.420 0.380 rg 1 0 0 1 60 667.07 Tm (SUMMARY) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 647.58 Tm (MRI technologist with a computer science degree, moving into data engineering. Eight years producing) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 633.09 Tm (and analysing imaging operations data; builds batch and streaming pipelines in Python, SQL and Airflow.) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 618.60 Tm (Comfortable with the clinical meaning of the data, not only the schema.) Tj ET
+BT /F2 9.50 Tf 0.130 0.420 0.380 rg 1 0 0 1 60 589.11 Tm (TECHNICAL SKILLS) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 569.62 Tm (Languages:        Python, SQL, Java, Bash, JavaScript) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 555.13 Tm (Data:                 PostgreSQL, dbt, Airflow, Spark, Kafka, Parquet, Delta Lake, Docker) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 540.64 Tm (Practice:          dimensional modelling, data quality tests, idempotent loads, Git, CI) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 526.15 Tm (Domain:             DICOM, HL7, PACS/RIS, HIPAA-aware data handling, clinical workflows) Tj ET
+BT /F2 9.50 Tf 0.130 0.420 0.380 rg 1 0 0 1 60 496.66 Tm (PROJECTS) Tj ET
+BT /F2 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 477.17 Tm (Imaging Study Pipeline  ó  Python, Airflow, PostgreSQL) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 461.68 Tm (DICOM header ETL into a star-schema warehouse; watermark-based incremental loads, idempotent merges,) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 447.19 Tm (and quality gates on row counts and dose ranges before publish.) Tj ET
+BT /F2 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 425.70 Tm (Protocol Quality Dashboard  ó  dbt, SQL, Streamlit) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 410.21 Tm (Staging-to-mart models with dbt tests and documented metric definitions; weekly protocol weight trends.) Tj ET
+BT /F2 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 388.72 Tm (Clinical Events Stream  ó  Kafka, Spark, Delta Lake) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 373.23 Tm (Streaming ADT ingestion with deduplication, watermarking for late events, and byte-identical replay.) Tj ET
+BT /F2 9.50 Tf 0.130 0.420 0.380 rg 1 0 0 1 60 343.74 Tm (EXPERIENCE) Tj ET
+BT /F2 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 324.25 Tm (MRI Technologist  ó  Your Hospital / Imaging Center, City, ST  |  2018 - Present) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 308.76 Tm (Performed MRI exams across neuro, musculoskeletal and body protocols; designed and refined scanning) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 294.27 Tm (protocols with radiologists to improve image consistency and reduce repeat sequences.) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 279.78 Tm (Built and maintained local spreadsheets and reports for throughput, protocol usage and exam timing,) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 265.29 Tm (which became the starting point for the portfolio pipelines above.) Tj ET
+BT /F2 9.50 Tf 0.130 0.420 0.380 rg 1 0 0 1 60 235.80 Tm (EDUCATION) Tj ET
+BT /F2 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 216.31 Tm (B.S. Computer Science  ó  Your University  |  Expected 2026) Tj ET
+BT /F1 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 200.82 Tm (Coursework: algorithms, databases, distributed systems, operating systems, software engineering.) Tj ET
+BT /F2 9.50 Tf 0.100 0.120 0.150 rg 1 0 0 1 60 179.33 Tm (MRI Technologist certification / A.A.S. Radiologic Technology  ó  Your College) Tj ET
+BT /F1 8.00 Tf 0.380 0.420 0.460 rg 1 0 0 1 60 139.84 Tm (PLACEHOLDER ó replace this file at assets/resume.pdf with your real resume.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000004402 00000 n 
+0000004499 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4601
+%%EOF

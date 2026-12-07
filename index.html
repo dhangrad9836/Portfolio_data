@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — MRI Technologist → Data Engineer</title>
+<meta name="description" content="Portfolio of Your Name, an MRI technologist studying computer science and building data pipelines for healthcare and imaging data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f14'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%233ddbb0' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%233ddbb0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Your&nbsp;Name</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav">
+      <a href="index.html" class="is-active" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="assets/resume.pdf" download>Résumé</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">MRI Technologist → Data Engineering</p>
+      <h1>From the scanner room<br>to the data warehouse.</h1>
+      <p class="hero-lede">
+        I spent years producing medical images where a single mis-set parameter changes
+        the diagnosis. I'm now building pipelines where a single mis-typed join changes the
+        answer — and I care about both the same way.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="projects.html">View projects</a>
+        <a class="btn btn--ghost" href="assets/resume.pdf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download résumé
+        </a>
+      </div>
+      <dl class="stats">
+        <div>
+          <dt>Imaging experience</dt>
+          <dd>8+ yrs</dd>
+        </div>
+        <div>
+          <dt>Projects shipped</dt>
+          <dd>4</dd>
+        </div>
+        <div>
+          <dt>Core stack</dt>
+          <dd>Python · SQL</dd>
+        </div>
+        <div>
+          <dt>Domain edge</dt>
+          <dd>DICOM / HL7</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">01 — About</p>
+        <h2>Healthcare taught me the data problems worth solving.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="prose">
+          <p>
+            I'm an MRI technologist with a degree in computer science. In the scan room I work
+            inside a system that generates enormous amounts of structured data — study metadata,
+            protocol parameters, dose and timing records, radiologist turnaround times — and I
+            watched most of it sit unused in a PACS archive.
+          </p>
+          <p>
+            That gap is what pulled me toward data engineering. I started with SQL to answer
+            scheduling and throughput questions, moved into Python for DICOM metadata extraction,
+            and kept going: orchestration, warehouse modelling, data quality tests, and dashboards
+            that a clinical lead can actually read.
+          </p>
+          <p>
+            What I bring is unusual: I understand what the rows mean. A pipeline that ingests
+            <code>StudyInstanceUID</code> and <code>SeriesDescription</code> correctly is only half
+            the job — the other half is knowing that a protocol named "MRI BRAIN W/WO" and one named
+            "MRI BRAIN WO" should not be counted as the same exam.
+          </p>
+        </div>
+        <aside class="panel">
+          <h3>Background</h3>
+          <ol class="timeline">
+            <li>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-body">
+                <p class="timeline-when">Now</p>
+                <p class="timeline-what">Building portfolio pipelines in Python, SQL and Airflow.</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-body">
+                <p class="timeline-when">In progress</p>
+                <p class="timeline-what">B.S. Computer Science — algorithms, databases, distributed systems.</p>
+              </div>
+            </li>
+            <li>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <div class="timeline-body">
+                <p class="timeline-when">Career</p>
+                <p class="timeline-what">MRI technologist — protocol design, patient safety, cross-department imaging operations.</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="section section--alt" id="featured">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="eyebrow">02 — Featured work</p>
+          <h2>Pipelines built on real imaging problems.</h2>
+        </div>
+        <a class="link-arrow" href="projects.html">All projects <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <p class="card-num">01</p>
+          <h3>Imaging Study Pipeline</h3>
+          <p>Batch ETL that parses DICOM headers from a PACS export into a modelled warehouse, with Airflow orchestration and row-count/dose-range tests.</p>
+          <ul class="tags">
+            <li>Python</li><li>Airflow</li><li>PostgreSQL</li><li>pydicom</li>
+          </ul>
+          <a class="card-link" href="projects.html#dicom-pipeline">Read the build <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <p class="card-num">02</p>
+          <h3>Protocol Quality Dashboard</h3>
+          <p>An analytics layer that flags repeat sequences and long exam times by protocol, presented as a dashboard clinical leads can act on.</p>
+          <ul class="tags">
+            <li>dbt</li><li>SQL</li><li>Streamlit</li>
+          </ul>
+          <a class="card-link" href="projects.html#quality-dashboard">Read the build <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <p class="card-num">03</p>
+          <h3>Clinical Events Stream</h3>
+          <p>Streaming ingestion of HL7-style ADT messages into a delta-style table, with idempotent writes and late-arrival handling.</p>
+          <ul class="tags">
+            <li>Kafka</li><li>Spark</li><li>Delta Lake</li>
+          </ul>
+          <a class="card-link" href="projects.html#events-stream">Read the build <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">03 — Toolkit</p>
+        <h2>What I work with.</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-row">
+          <p class="skill-label">Languages</p>
+          <ul class="chips">
+            <li>Python</li><li>SQL</li><li>Java</li><li>Bash</li><li>JavaScript</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <p class="skill-label">Data</p>
+          <ul class="chips">
+            <li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>Spark</li><li>Kafka</li><li>Parquet</li><li>Docker</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <p class="skill-label">Care</p>
+          <ul class="chips">
+            <li>Data quality tests</li><li>Data modelling</li><li>Idempotent loads</li><li>Git</li><li>CI checks</li>
+          </ul>
+        </div>
+        <div class="skill-row">
+          <p class="skill-label">Domain</p>
+          <ul class="chips">
+            <li>DICOM</li><li>HL7</li><li>PACS / RIS</li><li>HIPAA-aware design</li><li>Clinical workflows</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section">
+    <div class="wrap cta">
+      <div>
+        <h2>Looking for a junior data engineer who already knows the domain?</h2>
+        <p>I'm open to data engineering roles and internships, especially anywhere healthcare data is in play.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--primary" href="contact.html">Get in touch</a>
+        <a class="btn btn--ghost" href="assets/resume.pdf" download>Résumé (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Your Name. Built with plain HTML, CSS and JavaScript.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="projects.html">Projects</a>
+      <a href="assets/resume.pdf" download>Résumé</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
